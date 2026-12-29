@@ -59,17 +59,19 @@ void sortByFinal(Container& students, Method method) {
     });
 }
 
-// Copies students with final points < 5.0 to `failed`, the rest to `passed`.
+// Approximate memory used by the students of a container, in megabytes: the
+// elements (for std::vector including unused capacity), list node pointers and
+// homework results. Allocator overhead is not included.
 template <typename Container>
-void splitStudents(const Container& students, Method method, Container& failed, Container& passed) {
-    failed.clear();
-    passed.clear();
-    for (const Person& person : students) {
-        if (person.finalPoints(method) < 5.0)
-            failed.push_back(person);
-        else
-            passed.push_back(person);
-    }
+double memoryMB(const Container& students) {
+    size_t slots = students.size();
+    size_t slotSize = sizeof(Person);
+    if constexpr (std::is_same_v<Container, std::vector<Person>>) slots = students.capacity();
+    if constexpr (IsList<Container>::value) slotSize += 2 * sizeof(void*);
+
+    size_t bytes = slots * slotSize;
+    for (const Person& person : students) bytes += person.homeworkBytes();
+    return bytes / (1024.0 * 1024.0);
 }
 
 #endif

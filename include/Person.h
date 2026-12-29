@@ -40,6 +40,8 @@ public:
     double finalPoints(Method method) const {
         return method == Method::Average ? finalAverage_ : finalMedian_;
     }
+    // Heap memory used by the homework results.
+    size_t homeworkBytes() const { return homework_.capacity() * sizeof(int); }
 
     friend std::istream& operator>>(std::istream& in, Person& person);
     friend std::ostream& operator<<(std::ostream& out, const Person& person);
