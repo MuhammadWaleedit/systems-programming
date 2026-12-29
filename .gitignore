@@ -1,5 +1,7 @@
 # Build output
 build/
+obj/
+/final_points
 *.exe
 *.o
 *.obj
@@ -10,4 +12,6 @@ data/
 # IDE files
 .vscode/
 .idea/
+.vs/
+cmake-build-*/
 *.user
